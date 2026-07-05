@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>王炳晟 · 简历</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --text: #1d1d1f; --text2: #6e6e73; --accent: #222; --divider: #d2d2d7; --tag-bg: #f5f5f7; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background: #f5f5f7; display: flex; justify-content: center;
+    color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; background: #fff;
+    padding: 40px 48px 38px 48px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .name { font-size: 32px; font-weight: 600; letter-spacing: 5px; color: var(--accent); }
+  .name sub { font-weight: 400; font-size: 12px; letter-spacing: 1.5px; color: var(--text2); display: block; margin-top: 2px; }
+  .meta { text-align: right; font-size: 11px; color: var(--text2); line-height: 1.9; }
+
+  section { margin-bottom: 14px; }
+  .sec-title {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: #86868b; margin-bottom: 8px;
+  }
+
+  .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .skill-row { font-size: 11px; color: var(--text2); }
+  .skill-row strong { color: var(--accent); font-weight: 600; }
+
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .proj-card {
+    border: 1px solid #e8e8ed; border-radius: 7px; padding: 10px 12px;
+    display: flex; flex-direction: column;
+  }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; }
+  .proj-name { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .proj-lang { font-size: 9.5px; color: #aaa; background: #f5f5f7; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .proj-desc { font-size: 10.5px; color: var(--text2); line-height: 1.5; margin-bottom: 4px; flex: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 2px; }
+  .proj-tag { font-size: 9.5px; color: #6e6e73; background: #f5f5f7; padding: 1px 5px; border-radius: 3px; }
+  .proj-link { font-size: 10px; color: #3a7ca5; text-decoration: none; margin-top: 4px; display: inline-block; }
+
+  .article-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
+  .article-item { font-size: 10.5px; color: var(--text); padding: 3px 0; }
+  .article-item .metric { color: #aaa; font-size: 10px; }
+
+  .edu-line { font-size: 12.5px; color: var(--text2); display: flex; gap: 24px; }
+  .edu-line strong { color: var(--accent); font-weight: 600; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="name">王炳晟<sub>AI Agent 开发 · 大模型应用</sub></div>
+    </div>
+    <div class="meta">
+      15713518231 · ishengeqi@163.com<br>
+      太原理工大学 · 软件工程 · 本科 2024 级
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-title">技术栈</div>
+    <div class="skill-grid">
+      <div class="skill-row"><strong>语言</strong>&nbsp; Python（主力）, JavaScript / TypeScript, HTML / CSS</div>
+      <div class="skill-row"><strong>框架</strong>&nbsp; FastAPI, Vue 2, Playwright, Three.js</div>
+      <div class="skill-row"><strong>AI / LLM</strong>&nbsp; RAG 全链路, ChromaDB, Agent 架构, MCP 协议, Prompt Engineering, 14 家 LLM API 对接</div>
+      <div class="skill-row"><strong>逆向</strong>&nbsp; PE32+ 二进制分析, Base64 / XOR 解混淆, Bun 运行时, HTTP API 协议逆向</div>
+      <div class="skill-row"><strong>工程</strong>&nbsp; Git, WebSocket, WebRTC, IndexedDB</div>
+      <div class="skill-row"><strong>写作</strong>&nbsp; 技术深度文章 15+ 篇, CSDN 均篇 300+ 阅读, 掘金 / InfoQ 同步</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">项目</div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">Claude Code 逆向 & 定制</span>
+          <span class="proj-lang">逆向</span>
+        </div>
+        <div class="proj-desc">AI 编程 Agent 全链路逆向。拆解 claude.exe（225MB PE 二进制）的 System Prompt 构造、Agent Loop、60+ Tool Use 调度与流式响应。修改身份声明、关闭远程注入通道、移除安全策略，编译出自定义 isheng.exe。CSDN 1000+ 阅读。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Agent Loop</span>
+          <span class="proj-tag">PE 逆向</span>
+          <span class="proj-tag">System Prompt</span>
+          <span class="proj-tag">Base64/XOR</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/isheng">github.com/isheng-eqi/isheng</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">skill-builder-v3</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">自进化 Agent 技能引擎。三层架构六原语，闭合修复循环（审计→判定→修复→执行→验证→记录），子代理调度 + MCP 协议集成。同一套流程可优化任意 Skill 包括自身。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Agent 编排</span>
+          <span class="proj-tag">MCP 协议</span>
+          <span class="proj-tag">自进化</span>
+          <span class="proj-tag">子代理调度</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/skill-builder-v3">github.com/isheng-eqi/skill-builder-v3</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">pure-chat</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">纯净 LLM 对话实验平台。Python 后端 + HTML 前端，零 system prompt、零 tool 注入，对接 14 家 LLM API。系统对比不同模型在无包装下的行为差异，追踪请求从构造到返回的全链路。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">LLM API</span>
+          <span class="proj-tag">多模型对比</span>
+          <span class="proj-tag">FastAPI</span>
+          <span class="proj-tag">全链路追踪</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/pure-chat">github.com/isheng-eqi/pure-chat</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">DocMind</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">私有知识库 RAG 问答系统。端到端实现文档上传→ChromaDB 向量索引→DeepSeek API 问答→FastAPI Web 部署。答案精确标注原文来源段落，支持 PDF / Markdown / Word。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">RAG</span>
+          <span class="proj-tag">FastAPI</span>
+          <span class="proj-tag">ChromaDB</span>
+          <span class="proj-tag">DeepSeek API</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/DocMind">github.com/isheng-eqi/DocMind</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">media-crawler-easy</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">多平台社媒评论采集。覆盖 7 平台（B站/小红书/抖音/快手/微博/贴吧/知乎），Playwright 扫码登录，关键词搜索 + 创作者主页采集，自动生成 HTML 报告。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Playwright</span>
+          <span class="proj-tag">多平台爬虫</span>
+          <span class="proj-tag">自动化</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/media-crawler-easy">github.com/isheng-eqi/media-crawler-easy</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">video-maker</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">AI 短视频生成。话题→分镜脚本→成品视频全自动，文字卡片 / 可灵 AI 双模式，MoviePy 合成，1080×1920 竖屏输出。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">AIGC</span>
+          <span class="proj-tag">MoviePy</span>
+          <span class="proj-tag">Kling API</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/video-maker">github.com/isheng-eqi/video-maker</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">html-ppt-video</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">视频→HTML 演示引擎。分析视频视觉 DNA（色调/构图/节奏），生成匹配风格的 Three.js 3D 动态幻灯片，纹理内嵌。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Three.js</span>
+          <span class="proj-tag">3D Web</span>
+          <span class="proj-tag">视觉分析</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/html-ppt-video">github.com/isheng-eqi/html-ppt-video</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">太理朋友圈 · tyut-chat</span>
+          <span class="proj-lang">Vue 2</span>
+        </div>
+        <div class="proj-desc">仿微信网页聊天平台，独立负责前端全模块。私聊/群聊/离线消息/文件传输/已读未读/群@提及，原生 WebRTC 音视频通话，WebSocket + IndexedDB。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Vue 2</span>
+          <span class="proj-tag">WebRTC</span>
+          <span class="proj-tag">WebSocket</span>
+          <span class="proj-tag">IndexedDB</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">技术文章 &nbsp;<span style="font-weight:400;letter-spacing:0;text-transform:none;font-size:10px;">累计 15+ 篇 · CSDN 均篇 300+ 阅读 · 掘金/InfoQ 同步</span></div>
+    <div class="article-grid">
+      <div class="article-item">Claude Code Harness 深度拆解 <span class="metric">1000+ 阅读 · 30+ 赞</span></div>
+      <div class="article-item">Claude Code vs Codex CLI：API 调用机制的深度逆向对比</div>
+      <div class="article-item">Claude Code 私藏木马程序分析 <span class="metric">Reddit 1400+ 赞事件技术还原</span></div>
+      <div class="article-item">MCP 和 Skill 到底有什么区别？一次跟 Claude 的对话把这件事聊透了</div>
+      <div class="article-item">我付了钱，模型却不知道我的存在 — LLM API 全链路追踪</div>
+      <div class="article-item">Hermes Agent 自进化架构系列 <span class="metric">7 篇，持续更新</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">作品入口</div>
+    <div style="font-size: 11px; color: var(--text2); line-height: 1.8; display: flex; gap: 28px; flex-wrap: wrap;">
+      <span><strong>GitHub</strong>（14 个仓库）&nbsp; github.com/isheng-eqi</span>
+      <span><strong>CSDN</strong>&nbsp; blog.csdn.net/2401_87426897</span>
+      <span><strong>掘金</strong>&nbsp; juejin.cn/user/2401_87426897</span>
+      <span><strong>InfoQ</strong>&nbsp; infoq.cn/profile/6E2AA553A9AA29/publish</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">教育</div>
+    <div class="edu-line">
+      <span><strong>太原理工大学</strong>（211 · 双一流） · 软件工程 · 本科 2024 级</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
