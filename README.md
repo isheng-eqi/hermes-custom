@@ -1,68 +1,60 @@
-# Hermes 定制版
+# free-web-search — Hermes 零配置 Web 搜索
 
-> 基于 Hermes Agent 的个人定制，包含自建 Skill、工具脚本和配置优化。
+> 从 Claude Code 逆向到 Hermes 落地：一个不需要 API Key 的搜索方案。
 
-## 新增内容
+## 是什么
 
-### Skills
+Hermes 内置的 `web_search` 依赖 Tavily/Brave 等第三方搜索 API，全部需要注册 Key。`free-web-search` 直接从搜索引擎 HTML 页面抓取结果，**零配置、零费用、国内直连**。
 
-#### `free-web-search` — 免费 Web 搜索
+## 为什么会有这个 Skill
 
-为 Hermes 添加零配置 Web 搜索能力，无需注册任何 API Key。
+背景是 Hermes 的 `web_search` 一直报 401——没配 Tavily Key。为了搞清楚 Claude Code 为什么不需要 Key，逆向分析了它的二进制：
 
-| 文件 | 说明 |
-|------|------|
-| `skills/free-web-search/SKILL.md` | Skill 定义 |
-| `skills/free-web-search/scripts/free_search.py` | 搜索脚本（Bing + 百度 HTML 抓取） |
-| `skills/free-web-search/references/claude-code-search-analysis.md` | Claude Code vs Hermes 搜索架构逆向分析 |
+- 从 `claude.exe`（216MB PE32+ 二进制）提取搜索端点：`api.anthropic.com/v1/code/sessions/{id}/worker/web-search`
+- 从 `sdk-tools.d.ts` 拿到完整的工具接口定义
+- 结论：Claude Code 的搜索走 Anthropic 服务端 Cloud Worker，Key 绑在 session 认证体系里，本地没有
 
-**实现原理：**
-- 后端优先级：Bing（直链 + 摘要）→ 百度（备用）
-- 从搜索引擎 HTML 页面直接抓取解析，不需要 API Key
-- 输出格式兼容 Claude Code WebSearch（Markdown 链接格式）
+既然没法直接复用 Claude Code 的搜索，就自己造了一个——HTML 抓取 Bing（直链）和百度（中文），效果接近，完全免费。
 
-**为什么不用 Hermes 内置的 `web_search`：**
-- 内置工具依赖 Tavily/Brave/Exa 等第三方 API，全部需要注册 Key
-- Tavily 官网在中国大陆被墙
-- `free-web-search` 零配置、国内直连、完全免费
+详细分析见 `skills/free-web-search/references/claude-code-search-analysis.md`。
 
-### Scripts
-
-#### `free_search.py` — 命令行搜索工具
-
-可直接从终端调用：
+## 怎么用
 
 ```bash
-python free_search.py "搜索关键词"           # 文本输出
-python free_search.py "搜索" --count 5 --json # JSON 输出
+# 终端直接调用
+python scripts/free_search.py "AI Agent 最新进展"
+
+# 指定数量 + JSON 输出
+python scripts/free_search.py "Claude Code 架构" --count 5 --json
 ```
 
-### Resume
+在 Hermes 对话中，Agent 会通过 `terminal` 工具直接运行此脚本获取搜索结果。
 
-| 文件 | 说明 |
-|------|------|
-| `resume/王炳晟_优化版.html` | 优化版简历（Apple 风格排版） |
+## 搜索后端
 
-**相对原版的改动：**
-- 新增「技术栈」独立板块（语言/框架/AI·LLM/逆向/工程/写作）
-- 项目重新排序（Agent/LLM 核心项目打头阵）
-- 文章精选为 6 篇代表作 + Hermes 系列 7 篇
-- Claude Code 项目描述"去除内置木马"→"关闭远程注入通道"
+| 优先级 | 引擎 | 特点 |
+|--------|------|------|
+| 1 | Bing (cn.bing.com) | 直链 URL + 摘要 |
+| 2 | 百度 (www.baidu.com) | 中文质量好，URL 为跳转链接 |
+
+如果两个都失败，返回空结果。
 
 ## 目录结构
 
 ```
 hermes-custom/
 ├── README.md
-├── skills/
-│   └── free-web-search/
-│       ├── SKILL.md
-│       ├── scripts/
-│       │   └── free_search.py
-│       └── references/
-│           └── claude-code-search-analysis.md
 ├── scripts/
-│   └── free_search.py
-└── resume/
-    └── 王炳晟_优化版.html
+│   └── free_search.py              ← 命令行搜索入口
+└── skills/
+    └── free-web-search/
+        ├── SKILL.md                ← Hermes Skill 定义
+        ├── scripts/
+        │   └── free_search.py      ← Skill 内嵌脚本
+        └── references/
+            └── claude-code-search-analysis.md  ← 逆向分析文档
 ```
+
+## 局限
+
+不是 API，是 HTML 抓取——搜索引擎改页面结构就会失效。适合日常使用，不适合高频生产环境。需要稳定的话还是得配一个 Tavily Key（`hermes config set` 或 `export TAVILY_API_KEY=...`）。
